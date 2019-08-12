@@ -11,12 +11,12 @@
 
 - Strix Studio
   Среда разработки интерфейсов и серверных проектов.
-  Возможно создать на базе IntelliJ IDEA Community Edition
+  Возможно создать на базе IntelliJ IDEA Community Edition.
   Базовый язык системы и модулей расширений - Python.
   Базовый язык программирования прошивок модулей на базе STM32/ESP32/ESP8266/... - MicroPython
   
 - Нативное приложение панели управления
-  ОС: Windows, Android, iOS, MacOS
+  ОС: Windows, Android, iOS, MacOS,
   Все программирование и разработка интерфейсов должна осуществляется в Strix Studio
   
 - Strix Gatway
@@ -42,32 +42,32 @@
 ## Технологии:
 
 - Strix Sensor
-	Arch: Firmware image for support MCU
-	Backend: MicroPython, C/ASM
+	Arch: Firmware image for support MCU,
+	Backend: MicroPython, C/ASM,
 
 - Strix Studio
-	Arch: IntelliJ based App
-	Plugins based on Kotlin\Java
+	Arch: IntelliJ based App,
+	Plugins based on Kotlin\Java,
 
 - Windows\Linux\Android\iOS\Mac Strix App
-	Arch: Native App
-	Logic: Kotlin\Kotlin Native
-	GUI: TornadoFX
+	Arch: Native App,
+	Logic: Kotlin\Kotlin Native,
+	GUI: TornadoFX,
 
 - Strix Gateway
-	Arch: Firmware image for support MCU/Docker image for x86
-	Backend: Python, Sanic
-	API: Swagger
-	Timeseries DB: InfluxDB
-	Front: React
+	Arch: Firmware image for support MCU/Docker image for x86,
+	Backend: Python, Sanic,
+	API: Swagger,
+	Timeseries DB: InfluxDB,
+	Front: React,
 
 - Strix Cloud
-	Arch: Docker based microservices
-	Orchestration: K8S, Ansible
-	Backend: Python, Flask
-	API: Swagger
-	Timeseries DB: Cassandra
-	Main DB: MongoDB
-	Msg Broker: Kafka
-	Aggregation msg: Kafka streams 
-	Front: React
+	Arch: Docker based microservices,
+	Orchestration: K8S, Ansible,
+	Backend: Python, Sanic,
+	API: Swagger,
+	Timeseries DB: Cassandra,
+	Main DB: MongoDB,
+	Msg Broker: Kafka,
+	Aggregation msg: KSQL,
+	Front: React,
