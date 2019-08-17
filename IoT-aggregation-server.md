@@ -29,7 +29,7 @@
 
 Всю работу по агрегации, хранению и визуализации данных выполняет облако.
 	
-(схема)
+![arch scheme](https://raw.githubusercontent.com/wiki/StnetixDevTeam/Strix/img/Strix%20Project.svg)
 
 ## Технологии:
 
