@@ -31,6 +31,12 @@
 	
 ![arch scheme](https://raw.githubusercontent.com/wiki/StnetixDevTeam/Strix/img/Strix%20Project.svg)
 
+### Routers
+
+Данные через сеть Интернет принимают две группы роутеров, которые написаны на Python Sanic Framework. Первая группа обеспечивает прием данных по HTTP REST API, интерфейс описан в Swagger спецификации. Вторая группа принимает данные по MQTT API, интерфейс описан в AsyncAPI спецификации.
+
+Задача роутера провалидировать сообщение на корректность схемы и перекодировать его в Avro-формат для загрузки в Kafka.
+
 ## Технологии:
 
 - Sensor
