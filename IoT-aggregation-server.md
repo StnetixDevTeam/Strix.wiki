@@ -53,31 +53,46 @@ Cassandra кластер применяемый как долговременн�
 
 (Исследовать возможность использования готового решения от Confluence)
 
-### Web portal backend
+### Web portal backend services
 
-### Client App
+Состоит из набора микросервисов, базовая технология Python Sanic Framework. Сервисы общаются между собой с использованием HTTP REST API в случае синхронной операции и через топики Kafka в случае асинхронной операции. HTTP REST API каждого сервиса должно быть описано в  Swagger спецификации. В качестве Service Discovery выступает Consul. 
 
-Web App
+Состоит из следующего набора сервисов:
 
-MObile App
+#### Portal API service
 
-### Billing Service
+#### Billing Service
 
-### Auth Service
+#### Auth Service
 
-### Service Storage
+#### User Profile Service
 
-### Traice and logged service
+#### Report Service
+
+#### Notification Service
+
+#### Stream Aggregation Engine Configuration Service
+
+#### Monitoring Service
+
+Служебный сервис предоставляющий Dashboard панели для мониторинга и аналитики по различным частям системы. Сервис потребляет данные из логов и счетчиков приложений предварительно аггрегированные в Stream Aggregation Engine.
+
+(Надо исследовать возможность применения Grafana для построения панелей графиков.)
+
+### Trace and logging service
 
 Fluentd сервис парсинга и пересылки логов, основная задача это переслать логи системных сервисов на специальные Kafka топики.
 
 Сервисы логируют на выделенные топики в Kafka, после обработки в Stream Aggregation Engine логи переносятся в Timeseries storage.
 
-### Monitoring Service
+### Client App
 
-Служебный сервис предоставляющий Dashboard панели для мониторинга и аналитики по различным частям системы. Сервис потребляет данные из логов и счетчиков приложений предварительно аггегированные в Stream Aggregation Engine.
+Основной задачей приложения является предоставление клиенту удобного интерфейса доступа к аналитике по его данным. 
+Приложение должно иметь унифицированные вид, но с оптимизацией под параметры устройства. 
 
-(Надо исследовать возможность применения Grafana для построения панелей графиков.)
+Web App - приложение исполняемое в браузере с использованием React Framework. Список поддерживаемых браузеров MS Edge, Google Chrome, Mozilla FireFox, Apple Safari.
+
+Mobile App - приложение для мобильных платформ на базе Kotlin\Kotlin Native. Поддерживаемые ОС Android 4.x\iOS 10 и выше.
 
 ## Технологии:
 
