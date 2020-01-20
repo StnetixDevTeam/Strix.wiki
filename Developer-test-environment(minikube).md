@@ -79,3 +79,9 @@ minikube stop
 * Скачайте последний стабильный [Релиз](https://storage.googleapis.com/kubernetes-release/release/v1.17.0/bin/windows/amd64/kubectl.exe)
 * Также необходимо добавить путь до утилиты в переменные среды(PATH)
   **Панель управления -> Система -> Дополнительно -> Переменные среды**
+
+### Linux
+**1.** Для установки `minikube` на Linux также необходимо иметь один из гипервизоров:
+* KVM
+* VirtualBox
+
