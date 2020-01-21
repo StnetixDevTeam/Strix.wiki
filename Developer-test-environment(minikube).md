@@ -1,5 +1,8 @@
 # Minikube
+`Minikube` - утилита командной строки для настройки и запуска одной ноды кластера `Kubernetes` в виртуальной машине на локальном компьютере.
+Данный вариант просто идеально подходит для первого знакомства с кластером под управлением Kubernetes и выполнения несложных лабораторных работ.
 ## Установка
+Прежде чем приступить к установке Minikube, нужно убедиться, что в системе поддерживается виртуализация VT-x/AMD-v. Также необходимо установить один из гипервизоров поддерживаемых проектом `minikube`.
 ### Windows
 **1.** Для начала необходимо убедиться в том, что ваша ОС поддерживает виртуализацию с использованием гипервизора Hyper-V или VirtualBox. Для проверки доступности Hyper-V введите команду:
 
@@ -22,15 +25,14 @@ Hyper-V Requirements:     VM Monitor Mode Extensions: Yes
 Hyper-V Requirements:     A hypervisor has been detected. Features required for Hyper-V will not be displayed.
 ```
 **Установка гипервизора***:
-* Hyper-V:
-    
+
 Убедитесь, что соблюдены следующие требования:
 * Windows 10 Корпоративная, профессиональная или образовательная;
 * 64-разрядный процессор с поддержкой преобразования адресов второго уровня (SLAT);
 * ЦП должен поддерживать расширения режима мониторинга виртуальной машины (VT-c на процессорах Intel);
 * Не менее 4 ГБ оперативной памяти.
 
-Установка Hyper-V:
+**Установка Hyper-V:**
 * Щелкните правой кнопкой мыши кнопку Windows и выберите пункт "Приложения и компоненты".
 * Выберите **программы и компоненты** справа в разделе связанные параметры.
 * Выберите пункт **Включение или отключение компонентов Windows**.
@@ -38,20 +40,159 @@ Hyper-V Requirements:     A hypervisor has been detected. Features required for 
 
 ![](https://docs.microsoft.com/ru-ru/virtualization/hyper-v-on-windows/quick-start/media/enable_role_upd.png)
 
-Установка VirtualBox:
+**Установка VirtualBox:**
 * Скачайте и установите [VirtualBox](https://download.virtualbox.org/virtualbox/6.1.2/VirtualBox-6.1.2-135663-Win.exe) с официального сайта.
 
 **2.** Установка и запуск `Minikube`.
 
 Скачайте пакет установки [minikube-installer.exe](https://github.com/kubernetes/minikube/releases/latest/download/minikube-installer.exe) и запустите его.
 
+**3.** Установка `kubectl`.
+
+Для управления локальными проектами в `minikube` вам понадобится утилита `kubectl`.
+
+* Скачайте последний стабильный [Релиз](https://storage.googleapis.com/kubernetes-release/release/v1.17.0/bin/windows/amd64/kubectl.exe)
+* Также необходимо добавить путь до утилиты в переменные среды(PATH)
+  **Панель управления -> Система -> Дополнительно -> Переменные среды**
+
+### Linux (на примере Ubuntu 18.04 LTS)
+**1.** Для установки `minikube` на Linux также необходимо иметь один из гипервизоров:
+* KVM
+* VirtualBox
+
+**Установка гипервизора KVM***:
+
+Перед настройкой KVM рекомендуется проверить совместимость сервера с технологиями виртуализации:
+
+```
+egrep -c '(vmx|svm)' /proc/cpuinfo
+```
+Вывод содержащий цифры отличные от нуля говорят о том, что данный сервер имеет поддержку.
+
+Второй способ:
+```
+sudo apt install cpu-checker
+kvm-ok
+```
+Успешный вывод:
+```
+INFO: /dev/kvm exists
+KVM acceleration can be used
+```
+Далее установим необходимые пакеты:
+
+```
+sudo apt install qemu qemu-kvm libvirt-bin bridge-utils virtinst
+```
+Запустим сервис виртуализации:
+```
+sudo service libvirtd start
+```
+Добавим его в автозапуск системы:
+```
+sudo update-rc.d libvirtd enable
+```
+Проверим статус:
+```
+service libvirtd status
+```
+
+**Установка гипервизора VirtualBox***:
+
+Для начала необходимо установить необходимые системные пакеты:
+```
+sudo apt install gcc make linux-headers-$(uname -r) dkms
+```
+Далее добавляем репозиторий:
+```
+wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+
+get -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+
+sudo sh -c 'echo "deb http://download.virtualbox.org/virtualbox/debian $(lsb_release -sc) contrib" >> /etc/apt/sources.list.d/virtualbox.list'
+```
+Обновим индекс пакетов и установим VirtualBox:
+```
+sudo apt update
+
+sudo apt install virtualbox virtualbox-ext-pack
+```
+**2.** Установка `minikube`
+Скачайте пакет и установите его с помощью следующих команд:
+```
+wget https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+
+chmod +x minikube-linux-amd64
+
+sudo mv minikube-linux-amd64 /usr/local/bin/minikube
+```
+**3.** Установка `kubectl`
+
+Для управления локальными проектами в `minikube` вам понадобится утилита `kubectl`.
+
+```
+curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl
+```
+
+Далее необходимо сделать файл исполняемым:
+
+```
+chmod +x ./kubectl
+```
+
+И добавить его в переменную `PATH`
+
+```
+sudo mv ./kubectl /usr/local/bin/kubectl
+```
+
+### MacOS
+
+**1.** Установка гипервизора VirtualBox:
+
+Скачайте [пакет](https://download.virtualbox.org/virtualbox/6.1.2/VirtualBox-6.1.2-135662-OSX.dmg) с официального сайта и выполните все шаги установки.
+
+**2.** Установка `minikube`:
+
+**Первый способ:**
+
+Установите на вашу систему пакетный менеджер [Homebrew](https://brew.sh/) по инструкции с главной страницы, далее выполните команду:
+```
+brew install minikube
+```
+
+**Второй способ:**
+
+Скачайте бинарный файл и добавьте путь до исполняемого файла в переменную `PATH`:
+```
+curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-darwin-amd64 && chmod +x minikube
+
+sudo mv minikube /usr/local/bin
+```
+
+**3.** Установка `kubectl`:
+
+Скачайте последнюю версию пакета и установите права
+```
+curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/darwin/amd64/kubectl"
+
+chmod +x ./kubectl
+```
+
+Добавьте путь до исполняемого файла в переменную `PATH`:
+
+```
+sudo mv ./kubectl /usr/local/bin/kubectl
+```
+
+## Верификация установки
 Для того чтобы убедиться в том что `minikube` установлен корректно введите следующие команды:
 
 ```
 minikube start --vm-driver=<driver_name>
 ```
 
-Где `driver_nmae` это `virtualbox` или `hyperv`, в зависимости от установленного гипервизора.
+Где `driver_nmae` это `virtualbox`,`hyperv`,`kvm2` в зависимости от установленного гипервизора.
 
 ```
 minikube status
@@ -71,17 +212,3 @@ kubeconfig: Configured
 ```
 minikube stop
 ```
-
-**3.** Установка `kubectl`.
-
-Для управления локальными проектами в `minikube` вам понадобится утилита `kubectl`.
-
-* Скачайте последний стабильный [Релиз](https://storage.googleapis.com/kubernetes-release/release/v1.17.0/bin/windows/amd64/kubectl.exe)
-* Также необходимо добавить путь до утилиты в переменные среды(PATH)
-  **Панель управления -> Система -> Дополнительно -> Переменные среды**
-
-### Linux
-**1.** Для установки `minikube` на Linux также необходимо иметь один из гипервизоров:
-* KVM
-* VirtualBox
-
