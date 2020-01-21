@@ -212,3 +212,45 @@ kubeconfig: Configured
 ```
 minikube stop
 ```
+
+## Включение Kubernetes Dashboard
+
+Kubernetes поставляется вместе с веб панелью которая позволяет управлять вашим кластером без использования командной строки. Аддон с веб панелью поставляется по умолчанию.
+
+![](https://d33wubrfki0l68.cloudfront.net/349824f68836152722dab89465835e604719caea/6e0b7/images/docs/ui-dashboard.png)
+
+```
+minikube addons list
+```
+Вывод:
+```
+- addon-manager: enabled
+- coredns: disabled
+- dashboard: enabled
+- default-storageclass: enabled
+- efk: disabled
+- freshpod: disabled
+- heapster: disabled
+- ingress: disabled
+- kube-dns: enabled
+- metrics-server: disabled
+- registry: disabled
+- registry-creds: disabled
+- storage-provisioner: enabled
+```
+
+Чтобы открыть веб панель в браузере используемым по-умолчанию выполните:
+
+```
+minikube dashboard
+```
+
+Для получения URL:
+
+```
+minikube dashboard --url
+```
+Вывод:
+```
+http://192.168.39.117:30000
+```
