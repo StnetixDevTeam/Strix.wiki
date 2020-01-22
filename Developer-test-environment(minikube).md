@@ -17,7 +17,8 @@
 
 ### Windows
 
-**1.** Установка гипервизора
+**1. Установка гипервизора.**
+
 Для начала необходимо убедиться в том, что ваша ОС поддерживает виртуализацию с использованием гипервизора Hyper-V или VirtualBox. Для проверки доступности Hyper-V введите команду:
 
 ```shell
@@ -39,7 +40,7 @@ Hyper-V Requirements:   VM Monitor Mode Extensions: Yes
 Hyper-V Requirements:     A hypervisor has been detected. Features required for Hyper-V will not be displayed.
 ```
 
-**Внимание!**:
+**!!!Внимание!!!**
 
 Убедитесь, что соблюдены следующие требования:
 
@@ -48,7 +49,7 @@ Hyper-V Requirements:     A hypervisor has been detected. Features required for 
 * ЦП должен поддерживать расширения режима мониторинга виртуальной машины (VT-c на процессорах Intel);
 * Не менее 4 ГБ оперативной памяти.
 
-**Установка Hyper-V:**
+**Установка Hyper-V для Windows:**
 
 * Щелкните правой кнопкой мыши кнопку Windows и выберите пункт "Приложения и компоненты".
 * Выберите **программы и компоненты** справа в разделе связанные параметры.
@@ -57,15 +58,15 @@ Hyper-V Requirements:     A hypervisor has been detected. Features required for 
 
 ![Hyper-v](https://docs.microsoft.com/ru-ru/virtualization/hyper-v-on-windows/quick-start/media/enable_role_upd.png)
 
-**Установка VirtualBox:**
+**Установка VirtualBox для Windows:**
 
 * Скачайте и установите [VirtualBox](https://download.virtualbox.org/virtualbox/6.1.2/VirtualBox-6.1.2-135663-Win.exe) с официального сайта.
 
-**2.** Установка и запуск `Minikube`.
+**2. Установка и запуск `Minikube`.**
 
 Скачайте пакет установки [minikube-installer.exe](https://github.com/kubernetes/minikube/releases/latest/download/minikube-installer.exe) и запустите его.
 
-**3.** Установка `kubectl`.
+**3. Установка `kubectl`.**
 
 Для управления локальными проектами в `minikube` вам понадобится утилита `kubectl`.
 
@@ -75,12 +76,14 @@ Hyper-V Requirements:     A hypervisor has been detected. Features required for 
 
 ### Linux (на примере Ubuntu 18.04 LTS)
 
-**1.** Для установки `minikube` на Linux также необходимо иметь один из гипервизоров:
+**1. Утсановка гипервизора.**
+
+Для установки `minikube` на Linux также необходимо иметь один из гипервизоров:
 
 * KVM
 * VirtualBox
 
-**Установка гипервизора KVM***:
+**Установка гипервизора KVM**:
 
 Перед настройкой KVM рекомендуется проверить совместимость сервера с технологиями виртуализации:
 
@@ -128,7 +131,7 @@ sudo update-rc.d libvirtd enable
 service libvirtd status
 ```
 
-**Установка гипервизора VirtualBox***:
+**Установка гипервизора VirtualBox**:
 
 Для начала необходимо установить необходимые системные пакеты:
 
@@ -154,7 +157,7 @@ sudo apt update
 sudo apt install virtualbox virtualbox-ext-pack
 ```
 
-**2.** Установка `minikube`
+**2. Установка `minikube`.**
 
 Скачайте пакет и установите его с помощью следующих команд:
 
@@ -166,7 +169,7 @@ chmod +x minikube-linux-amd64
 sudo mv minikube-linux-amd64 /usr/local/bin/minikube
 ```
 
-**3.** Установка `kubectl`
+**3. Установка `kubectl`.**
 
 Для управления локальными проектами в `minikube` вам понадобится утилита `kubectl`.
 
@@ -188,11 +191,11 @@ sudo mv ./kubectl /usr/local/bin/kubectl
 
 ### MacOS
 
-**1.** Установка гипервизора VirtualBox:
+**1. Установка гипервизора VirtualBox.**
 
 Скачайте [пакет](https://download.virtualbox.org/virtualbox/6.1.2/VirtualBox-6.1.2-135662-OSX.dmg) с официального сайта и выполните все шаги установки.
 
-**2.** Установка `minikube`:
+**2. Установка `minikube`.**
 
 **Первый способ:**
 
@@ -212,7 +215,7 @@ curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/miniku
 sudo mv minikube /usr/local/bin
 ```
 
-**3.** Установка `kubectl`:
+**3. Установка `kubectl`.**
 
 Скачайте последнюю версию пакета и установите права
 
