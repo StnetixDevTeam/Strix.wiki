@@ -66,7 +66,7 @@
 
 ## Docker restart - перезапуск контейнера
 
-`docker restart <container_name/id> - перезапуск существующего контейнера.
+`docker restart <container_name/id>` - перезапуск существующего контейнера.
 
 ## Docker logs - просмотр журнала контейнера
 
