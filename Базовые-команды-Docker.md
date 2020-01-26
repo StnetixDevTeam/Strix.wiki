@@ -62,6 +62,10 @@
 
 `docker login --password=<your_password>  --username=<your_username> <address_of_registry>` - авторизация на удаленном  регистре для скачивания и загрузки образов
 
+## Docker logout - выход из регистра
+
+`Docker logout <address_of_registry>` -  выход из удаленного регистра
+
 ## Docker stats - статистика
 
 `docker stats` - отображает в live-режиме статистику по работающим контейнерам
@@ -69,6 +73,14 @@
 ## Docker images - образы
 
 `docker images` - выводит список локальных образов
+
+## Docker rmi - удаление локальных образов
+
+`docker rmi <image>` - удаление локального образа, также можно использовать ключ `--force` для принудительного удаления
+
+## Docker build -  сборка образа
+
+`docker build -t --no-cache <file>` - сборка образа с тэгом без учета кеша(т.к если вы меняли образ или в нем были ошибки билдер учитывает только измененные слои без этого ключа)
 
 ## Docker network ls -  просмотр сетей
 
