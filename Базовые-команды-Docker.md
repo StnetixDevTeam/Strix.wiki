@@ -123,7 +123,7 @@
 * `docker inspect <image_name/id>` - подробная информация об образе;
 * `docker inspect <volume_name/id>` - подробная информация о томе.
 
-## Docker rm -  удаление контейнера
+## Docker rm - удаление контейнера
 
 * `docker rm <container_name/id>` - удаление контейнера;
 * `docker rm $(docker ps -a -q)` - удаление всех контейнеров;
