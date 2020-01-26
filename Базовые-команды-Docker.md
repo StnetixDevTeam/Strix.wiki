@@ -64,7 +64,7 @@
 
 Данная команда также имеет множество опций которые подробно описаны в [официальной документации](https://docs.docker.com/engine/reference/commandline/run/).
 
-## Docker restart -  перезапуск контейнера
+## Docker restart - перезапуск контейнера
 
 `docker restart <container_name/id> - перезапуск существующего контейнера.
 
