@@ -17,7 +17,7 @@
 
 ## Docker kill - принудительная остановка
 
-`docker kill <container_name/id>` - принудительная остановка контейнера(используется SIGKILL), через ключ ``--signal` можно передать специфичный сигнал
+`docker kill <container_name/id>` - принудительная остановка контейнера(используется SIGKILL), через ключ `--signal` можно передать специфичный сигнал
 
 ## Docker create - создание контейнера(без запуска)
 
@@ -48,7 +48,19 @@
 
 ## Docker exec - выполнение команды в контейнере
 
-`docker exe -t -i <container_name/id> bash` - запустит интерактивный эмулятор терминала для контейнера   
+`docker exe -t -i <container_name/id> bash` - запустит интерактивный эмулятор терминала для контейнера
+
+## Docker pull - скачать образ
+
+`docker pull <image>` - скачивание образа из удаленного регистра
+
+## Docker push - загрузить образ
+
+`docker push <image>` - загрузка образа в удаленный регистр
+
+## Docker login - авторизация в удаленном регистре
+
+`docker login --password=<your_password>  --username=<your_username> <address_of_registry>` - авторизация на удаленном  регистре для скачивания и загрузки образов
 
 ## Docker stats - статистика
 
