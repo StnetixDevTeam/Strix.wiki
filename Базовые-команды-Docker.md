@@ -27,6 +27,6 @@
 * `docker inspect <container_name/id>` - подробная информация о контейнере
 * `docker inspect <network_name/id>` - подробная информация о сети
 * `docker inspect <image_name/id>` - подробная информация об образе
-* `docker inspect <volume_name/id> - подробная информация о томе
+* `docker inspect <volume_name/id>` - подробная информация о томе
 
 
