@@ -19,7 +19,7 @@ K8s в своей основе является системой кластер�
 
 Кластер состоит из одной или более **Master Node**, и одной или более **Worker Node**.
 
-![Arch](https://www.hippolab.ru/images/kubernetes_singlemaster.png)
+![K8s_arch](https://www.hippolab.ru/images/kubernetes_singlemaster.png)
 
 ### Master Node
 Сервисы, работающие на Master-ноде называются **«Kubernetes Control Plane»** (кроме etcd), при этом сам **Master** используется только для административных задач, тогда как реальные контейнеры с вашими сервисами будут запущены на **Worker Node**.
