@@ -67,3 +67,5 @@ K8s в своей основе является системой кластер�
   9. Kubelet обращается к Docker демону (или другому container runtime) через его API через сокет Docker-демона на ноде с задачей запустить контейнер;
   10. Kubelet отправляет статус pod-а API-серверу;
   11. API-сервер обновляет данные в etcd.
+
+![UML](https://github.com/StnetixDevTeam/Strix/blob/doc/pictures-for-wiki/docs/pic/k8s_diagramm.png)
