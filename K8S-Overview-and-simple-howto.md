@@ -1,3 +1,12 @@
+* [Overview](#Overview)
+  * [How it works](#How-it-works)
+    * [Master Node](#Master-Node)
+    * [Worker Node](#Worker-Node)
+    * [Component interaction](#Component-interaction)
+  * [K8s abstractions](#K8s-abstractions)
+    * [Pod](#Pod)
+    * [Services](#Services)
+
 # Overview
 
 **Kubernetes (сокращенно K8S)** – это портативная расширяемая платформа с открытым исходным кодом для управления контейнеризованными рабочими нагрузками и сервисами, которая облегчает как декларативную настройку, так и автоматизацию. У платформы есть большая, быстро растущая экосистема. Сервисы, поддержка и инструменты Kubernetes широко доступны.
