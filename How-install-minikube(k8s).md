@@ -56,7 +56,7 @@ Hyper-V Requirements:     A hypervisor has been detected. Features required for 
 * Выберите пункт **Включение или отключение компонентов Windows**.
 * Выберите **Hyper-V** и нажмите кнопку **ОК**.
 
-![Hyper-v](https://docs.microsoft.com/ru-ru/virtualization/hyper-v-on-windows/quick-start/media/enable_role_upd.png)
+![Hyper-v](https://github.com/StnetixDevTeam/Strix/blob/doc/pictures-for-wiki/docs/pic/win_components.png)
 
 **Установка VirtualBox для Windows:**
 
@@ -264,7 +264,7 @@ minikube stop
 
 Kubernetes поставляется вместе с веб панелью которая позволяет управлять вашим кластером без использования командной строки. Аддон с веб панелью поставляется по умолчанию.
 
-![Dashboard](https://d33wubrfki0l68.cloudfront.net/349824f68836152722dab89465835e604719caea/6e0b7/images/docs/ui-dashboard.png)
+![Dashboard](https://github.com/StnetixDevTeam/Strix/blob/doc/pictures-for-wiki/docs/pic/k8sdashboard.png)
 
 ```shell
 minikube addons list
