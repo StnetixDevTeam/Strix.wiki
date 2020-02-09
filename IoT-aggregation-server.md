@@ -34,7 +34,7 @@
 
 Всю работу по агрегации, хранению и визуализации данных выполняет облако.
 
-![arch scheme](https://raw.githubusercontent.com/wiki/StnetixDevTeam/Strix/img/Strix%20Project.svg)
+![arch scheme](https://raw.githubusercontent.com/wiki/StnetixDevTeam/Strix/img/Strix%20Project.png)
 
 Компоненты облака:
 
