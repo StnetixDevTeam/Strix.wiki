@@ -1,73 +1,54 @@
 # Анализ варианта "Контроллер Умного Дома"
 
-## Протоколы
-
-Планируются для поддержки следующие протоколы: AMX, KNX, HDL, Crestron, Modbus, BACnet, Helvar, Beckhoff, Clipsal, Elko EP, Lutron, MQTT, Domintell, Duotecno, Global Caché, Larnitech, Z-wave.
-
-
 ## Компоненты
 
-При анализе были выявлена необходимость в следующих компонентах системы:
+Система может состоять из следующих компонентов, при этом они не все обязательны для использования:
 
-- Strix Studio
-  Среда разработки интерфейсов и серверных проектов.
-  Возможно создать на базе IntelliJ IDEA Community Edition.
-  Базовый язык системы и модулей расширений - Python.
-  Базовый язык программирования прошивок модулей на базе STM32/ESP32/ESP8266/... - MicroPython
+- **Strix Studio** среда разработки пользовательских интерфейсов, модулей расширений и прошивок датчиков на базе IntelliJ IDEA Community Edition.
   
-- Нативное приложение панели управления
-  ОС: Windows, Android, iOS, MacOS,
-  Все программирование и разработка интерфейсов должна осуществляется в Strix Studio
+- **Strix Dashboard** нативное приложение запуска пользовательской панели управления для ОС: Windows, Linux (Ubuntu, CentOS), MacOS, Android, iOS. Все программирование и разработка интерфейсов должна осуществляется в Strix Studio.
   
-- Strix Gatway
-  Локальный сервер управления и шлюз для связи с облаком
-  Возможно реализовать на базе RPi, NUC, собственный промышленный контроллер
-  
-- База драйверов под различные IoT устройва
+- **Strix Gatway** шлюз для связи с облаком. Возможно реализовать на базе RPi. Форм фактор DIN-рейка или Box.
 
-- Python модули интеграции и автоматизации
+- **Strix Node** локальный сервер для создания приватного частного центра обработки данных. В качестве платформы используется Intel NUC или x86 rack mount серверы, в зависимости от планируемой нагрузки.
 
-- API облака и сервера
+- **Strix Cloud** облачный центр обработки данных.
 
-- Интерком компонент
-  Должен поддерживаться аудио, видеопотоки, открытие дверей для интеграции домофонов. 
-  Интеграция с домофонами Mobotix, Siedle, 2N, TrueIP, BusIP, DoorBird и другие. 
-  
-- Интеграция с IP-камерами
-  Поддержка видеопотоков со всех современных IP-камер, а также ONVIF, управление поворотом камер PTZ.
-  
-- Интеграция с голосовыми помощниками
-  Алиса, Siri, Google Assistent, Маруся, Alexa
+- Базовые модули интеграции и автоматизации. Такие например как: 
+   - база драйверов под различные IoT устройва.
+   - интеграция с голосовыми помощниками: Алиса, Siri, Google Assistent, Маруся, Alexa.
+   - поддержка видеопотоков со всех современных IP-камер, а также ONVIF, управление поворотом камер PTZ.
+   - интеграция с интерном для поддержки домофонов.
 
 ## Технологии:
 
-- Strix Sensor
-	Arch: Firmware image for support MCU,
-	Backend: MicroPython, C/ASM,
+Основные технологии планируемые к использованию в проекте:
 
-- Strix Studio
-	Arch: IntelliJ based App,
-	Plugins based on Kotlin\Java,
+- **Strix Sensor** 
+  - Arch: Firmware image for support MCU. 
+  - Backend: C/ASM,
 
-- Windows\Linux\Android\iOS\Mac Strix App
-	Arch: Native App,
-	Logic: Kotlin\Kotlin Native,
-	GUI: TornadoFX,
+- **Strix Studio**
+  - Arch: IntelliJ based App. 
+  - Plugins: Kotlin,
 
-- Strix Gateway
-	Arch: Firmware image for support MCU/Docker image for x86,
-	Backend: Python, Sanic,
-	API: Swagger,
-	Timeseries DB: InfluxDB,
-	Front: React,
+- **Strix Dashboard**
+  - Arch: Native App. 
+  - Logic: Kotlin\Kotlin Native. 
+  - GUI: TornadoFX.
 
-- Strix Cloud
-	Arch: Docker based microservices,
-	Orchestration: K8S, Ansible,
-	Backend: Python, Sanic,
-	API: Swagger,
-	Timeseries DB: Cassandra,
-	Main DB: MongoDB,
-	Msg Broker: Kafka,
-	Aggregation msg: KSQL,
-	Front: React,
+- **Strix Gateway**
+  - Arch: Firmware image for support MCU.
+  - Backend: Go.
+  - API: OpenAPI.
+  - Front: React.
+
+- **Strix Cloud\Strix Node**
+  - Arch: Docker based microservices.
+  - Orchestration: K8S, Ansible.
+  - Backend: Go.
+  - API: OpenAPI.
+  - DB: Cassandra
+  - Msg Broker: Kafka.
+  - Aggregation engine: Kafka steams.
+  - Front: React.
