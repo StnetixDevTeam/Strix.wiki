@@ -28,7 +28,7 @@ K8s в своей основе является системой кластер�
 
 Кластер состоит из одной или более **Master Node**, и одной или более **Worker Node**.
 
-![k8s_arch](https://github.com/StnetixDevTeam/Strix/blob/doc/pictures-for-wiki/docs/pic/components-of-kubernetes.png)
+![k8s_arch](./img/components-of-kubernetes.png)
 
 ### Master Node
 Сервисы, работающие на Master-ноде называются **«Kubernetes Control Plane»** (кроме etcd), при этом сам **Master** используется только для административных задач, тогда как реальные контейнеры с вашими сервисами будут запущены на **Worker Node**.
@@ -77,7 +77,7 @@ K8s в своей основе является системой кластер�
   10. Kubelet отправляет статус pod-а API-серверу;
   11. API-сервер обновляет данные в etcd.
 
-![UML](https://github.com/StnetixDevTeam/Strix/blob/doc/pictures-for-wiki/docs/pic/k8s_diagramm.png)
+![UML](./img/k8s_diagramm.png)
 
 ## K8s abstractions
 
