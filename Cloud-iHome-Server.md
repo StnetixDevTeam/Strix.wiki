@@ -15,26 +15,26 @@
 - **Strix Cloud** облачный центр обработки данных.
 
 - Базовые модули интеграции и автоматизации. Такие например как: 
-   - база драйверов под различные IoT устройва.
-   - интеграция с голосовыми помощниками: Алиса, Siri, Google Assistent, Маруся, Alexa.
-   - поддержка видеопотоков со всех современных IP-камер, а также ONVIF, управление поворотом камер PTZ.
-   - интеграция с интерном для поддержки домофонов.
+  - база драйверов под различные IoT устройва.
+  - интеграция с голосовыми помощниками: Алиса, Siri, Google Assistent, Маруся, Alexa.
+  - поддержка видеопотоков со всех современных IP-камер, а также ONVIF, управление поворотом камер PTZ.
+  - интеграция с интерном для поддержки домофонов.
 
-## Технологии:
+## Технологии
 
 Основные технологии планируемые к использованию в проекте:
 
-- **Strix Sensor** 
-  - Arch: Firmware image for support MCU. 
+- **Strix Sensor**
+  - Arch: Firmware image for support MCU.
   - Backend: C/ASM,
 
 - **Strix Studio**
-  - Arch: IntelliJ based App. 
+  - Arch: IntelliJ based App.
   - Plugins: Kotlin,
 
 - **Strix Dashboard**
-  - Arch: Native App. 
-  - Logic: Kotlin\Kotlin Native. 
+  - Arch: Native App.
+  - Logic: Kotlin\Kotlin Native.
   - GUI: TornadoFX.
 
 - **Strix Gateway**
@@ -52,3 +52,4 @@
   - Msg Broker: Kafka.
   - Aggregation engine: Kafka steams.
   - Front: React.
+  

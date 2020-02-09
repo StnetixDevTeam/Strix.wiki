@@ -1,4 +1,3 @@
-
 * [Minikube](#Minikube)
   * [Installation](#Installation)
     * [Windows](#Windows)
@@ -6,6 +5,7 @@
     * [MacOS](#MacOS)
   * [Verification](#Verification)
   * [Enable Kubernetes Dashboard](#Enable-Kubernetes-Dashboard)
+
 # Minikube
 
 `Minikube` - утилита командной строки для настройки и запуска одной ноды кластера `Kubernetes` в виртуальной машине на локальном компьютере.
