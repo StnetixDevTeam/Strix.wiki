@@ -72,7 +72,7 @@ Kafka кластер выполняет потоковую обработку д
 
 #### Portal API service
 
-Предоставляет API для Frontend приложения. А также производит вариацию данных принятых со стороны пользователя. В качестве основы планируется взять rest based framework из этого [списка](https://github.com/mingrammer/go-web-framework-stars).
+Предоставляет API для Frontend приложения. А также производит вариацию данных принятых со стороны пользователя. В качестве основы планируется взять rest based framework из списка [go-web-framework-stars](https://github.com/mingrammer/go-web-framework-stars).
 
 #### Billing Service
 
@@ -145,3 +145,5 @@ Mobile App - приложение для мобильных платформ н�
   - Timeseries DB: Cassandra.
   - Msg Broker: Kafka.
   - Aggregation engine: Kafka stream.
+
+Также множество Go технологий можно найти в списке [awesome-go](https://github.com/avelino/awesome-go)
